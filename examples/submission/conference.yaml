@@ -1,0 +1,16 @@
+# Teaching example only. No venue endorsement.
+name: conference layout demo
+page: {top_cm: 2, bottom_cm: 2, left_cm: 2, right_cm: 2}
+title: {font_size_pt: 16, alignment: center, space_after_pt: 10}
+abstract: {font_size_pt: 10, line_spacing: 1, alignment: both}
+keywords: {font_size_pt: 10, space_after_pt: 4}
+headings:
+  1: {font_size_pt: 12, space_before_pt: 6, space_after_pt: 4}
+body:
+  font_name: Times New Roman
+  font_size_pt: 10
+  line_spacing: 1
+  alignment: both
+  first_line_indent_pt: 0
+caption: {font_size_pt: 10, alignment: center, space_before_pt: 6, space_after_pt: 4}
+table: {alignment: center}

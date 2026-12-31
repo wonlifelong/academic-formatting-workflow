@@ -1,0 +1,16 @@
+# Teaching example only. No venue endorsement.
+name: journal layout demo
+page: {top_cm: 3, bottom_cm: 3, left_cm: 3, right_cm: 3}
+title: {font_size_pt: 18, alignment: left, space_after_pt: 10}
+abstract: {font_size_pt: 11, line_spacing: 1.5, alignment: both}
+keywords: {font_size_pt: 10, space_after_pt: 4}
+headings:
+  1: {font_size_pt: 14, space_before_pt: 12, space_after_pt: 4}
+body:
+  font_name: Times New Roman
+  font_size_pt: 12
+  line_spacing: 2
+  alignment: left
+  first_line_indent_pt: 24
+caption: {font_size_pt: 10, alignment: left, space_before_pt: 6, space_after_pt: 4}
+table: {alignment: center}

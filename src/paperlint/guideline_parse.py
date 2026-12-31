@@ -50,6 +50,16 @@ def scope_for(text):
 def parse_segment(segment: Segment):
     """Candidates contain only explicitly matched source values."""
     original = segment.text
+    # Map a standalone manuscript-wide spacing sentence only to the subset
+    # we can address safely. Never infer the scope of a conditional clause.
+    spacing = re.fullmatch(
+        r"\s*(?:manuscript text|main text) (?:should|must|shall) be (double|single)[ -]spaced\.?\s*",
+        original, re.IGNORECASE,
+    )
+    if spacing:
+        return [{"path": "body.line_spacing", "value": 2.0 if spacing[1].lower() == "double" else 1.0,
+                 "matched_text": spacing.group().strip(), "confidence": 0.85, "issue": None,
+                 "note": "Partial coverage: ordinary body paragraphs only. Check all other text manually."}]
     records = []
     # Keep original location and entire source line; do not infer context across
     # separate lines/pages, where table reading order can be uncertain.

@@ -1,18 +1,34 @@
 # PaperLint
 
-**Lint your paper like code. Preview the fixes. Check what changed.**
+**Tell your AI Agent where you want to publish. Let PaperLint handle the formatting.**
 
-[简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Example rules](rules/university.example.yaml) · [Sample report](examples/regression/complex-validation.json)
+[简体中文](README.zh-CN.md) · [Worked example](examples/venue/README.md) · [Install](#installation) · [Quick Start](#quick-start)
 
-One paragraph still has the wrong line spacing. Two figures share a number. And did that last formatting pass change a value in Table 3?
+Send this to a web-enabled Agent. You can keep the manuscript private while it checks the requirements.
 
-PaperLint checks academic Word documents against reusable YAML rules, previews proposed fixes and compares the result with your original. **The default workflow runs locally without an API key.**
+> I’m preparing an initial research article submission to PLOS ONE. Read AGENTS.md and the PaperLint Skill at https://github.com/wonlifelong/academic-formatting-workflow and check the journal’s current official instructions. Cite each source, separate formatting rules from manual checks and show me a draft. Do not upload or modify my manuscript.
 
-- **Before formatting**, find inconsistent styles and review possible numbering gaps.
-- **While revising**, leave native Word comments on specific passages, such as “three replicates” where the type of replication may need clarification.
-- **Before submission**, inspect changes to text, tables, images, equations and citation fields alongside checks the tool could not perform.
+For conferences, add the year, track, paper type and whether this is an anonymous review copy or the camera-ready version.
 
-In the [synthetic DOCX example](examples/regression/complex-original.docx), the [comparison report](examples/regression/complex-validation.json) lists **8 expected changes, 0 unexpected changes and 6 checks with limited or no coverage**. You can inspect the [formatted copy](examples/regression/complex-formatted.docx) yourself.
+The [PLOS ONE guide](https://journals.plos.org/plosone/s/submission-guidelines) illustrates why the distinction matters. PaperLint can draft a double-spacing rule for body paragraphs. Check columns, page numbers and continuous line numbers separately. [See the excerpts and reproduce the draft](examples/venue/README.md).
+
+Your Agent supplies web access. PaperLint processes local files offline. A chat-only Agent can return a checklist. Applying changes requires a local CLI or MCP setup, human rule confirmation and approval of the preview.
+
+## One manuscript, two layouts
+
+These custom profiles are independent of the PLOS ONE example above. [View the original](examples/submission/draft.png)
+
+An editor asks for double spacing so reviewers have room to annotate. A conference wants a compact one-page summary. Start with [the same study of shade and pavement temperature](examples/submission/draft.docx). Follow Table 1 down the page as the spacing changes.
+
+| Journal review copy · [Word](examples/submission/journal.docx) | Conference short paper · [Word](examples/submission/conference.docx) |
+| --- | --- |
+| ![Double spacing and a left-aligned caption](examples/submission/journal.png) | ![Single spacing and centered title and caption](examples/submission/conference.png) |
+| 12 pt body, 24 pt first-line indent, 3 cm margins | 10 pt justified body, 2 cm margins |
+| [Journal rules](examples/submission/journal.yaml) | [Conference rules](examples/submission/conference.yaml) |
+
+These are equal-scale crops of page one exported from Microsoft Word. The data are fictional and both profiles are teaching examples. **PaperLint runs offline by default, without an API key.**
+
+> **Submitting to a two-column conference?** Start with the organizer’s Word template. Keep the sections, column widths and author block in place. PaperLint does not create a two-column layout or enforce page limits. Start with body-only checks to avoid changing template margins.
 
 ## Important notice
 
@@ -21,15 +37,6 @@ In the [synthetic DOCX example](examples/regression/complex-original.docx), the 
 > Examples have no institutional endorsement. The tool cannot certify academic integrity, methodological correctness, compliance with a journal or acceptance. Check every AI suggestion against the original research and applicable rules. Authors make the final submission decisions.
 >
 > **Keep unpublished material private.** Review copies can retain identities, comments, revisions and hidden content. Reports and drafts can contain verbatim excerpts. Do not publish them in issues, logs or commits. External review and Agent hosts can transmit sensitive material. Confirm authorization and the recipient before sharing. Read the [privacy and security guide](SECURITY.md) and [MIT warranty disclaimer](LICENSE).
-
-## Features and status
-
-| Status | Scope |
-| --- | --- |
-| Implemented | DOCX inspection, selected inherited style checks, formatting plans, native comments on supported ranges, OOXML comparisons, CLI and ten stdio MCP tools. |
-| Experimental | Role and numbering inference, punctuation, units, acronym and citation candidates, guideline extraction, offline and optional model-assisted review. |
-| Planned | Graphical review of changes and a broader library of consented regression documents. |
-| Unverified | Desktop Word rendering, Zotero refresh, live model responses, third-party Agent hosts and the full OS/Python matrix. |
 
 ## Installation
 
@@ -57,6 +64,36 @@ paperlint --help
 ```
 
 ## Quick Start
+
+After [installation](#installation), open a terminal at the repository root. Preview both plans without writing a document.
+
+```bash
+cd examples/submission
+paperlint format draft.docx --rules journal.yaml --dry-run
+paperlint format draft.docx --rules conference.yaml --dry-run
+```
+
+The sample produced 23 proposed property edits for the journal and 28 for the conference. These counts describe formatting changes, not research errors. After checking the plans, create and validate two fresh copies.
+
+```bash
+paperlint format draft.docx --rules journal.yaml --output my-journal.docx
+paperlint format draft.docx --rules conference.yaml --output my-conference.docx
+paperlint validate draft.docx my-journal.docx --policy format
+paperlint validate draft.docx my-conference.docx --policy format
+cd ../..
+```
+
+**What should you check?** Open both copies in Word. Compare the line spacing in Section 1 and the alignment of the table caption. The West gate row should still read 27.2 and 35.6. Inspect unexpected changes and unsupported checks in each report.
+
+**Try your own guidelines.** If the venue only specifies 12 pt body text and 1.5 line spacing, keep just the block below in a new YAML file. The body profile targets ordinary Normal-style paragraphs by default. Exact 18 pt leading is different from a 1.5 multiplier and needs separate verification in Word.
+
+```yaml
+body:
+  font_size_pt: 12
+  line_spacing: 1.5
+```
+
+### Try the separate comment example
 
 Use a fresh checkout or new output names. The sample generator also refuses to overwrite files.
 
@@ -139,3 +176,12 @@ Complex fields, revisions, floating objects and inherited layouts may be skipped
 For development install `python -m pip install -e ".[dev,mcp]"` and run `python -m pytest -q`.
 
 [Formatting](docs/formatting.md) · [Rule Builder](docs/rule-builder.md) · [Review](docs/review.md) · [Integrity](docs/integrity.md) · [Release audit](docs/release-audit.md) · [MIT](LICENSE)
+
+## Features and status
+
+| Status | Scope |
+| --- | --- |
+| Implemented | DOCX inspection, selected inherited style checks, formatting plans, native comments on supported ranges, OOXML comparisons, CLI and ten stdio MCP tools. |
+| Experimental | Role and numbering inference, punctuation, units, acronym and citation candidates, guideline extraction, offline and optional model-assisted review. |
+| Planned | Graphical review of changes and a broader library of consented regression documents. |
+| Unverified | Desktop Word rendering, Zotero refresh, live model responses, third-party Agent hosts and the full OS/Python matrix. |

@@ -158,3 +158,26 @@ def test_negative_and_scoped_requirements_not_executable(tmp_path):
     assert len(clear) == 1 and clear[0].value == 14
     approved = confirm_bundle(draft, "0"*64, accept=[clear[0].id], reject=[], reject_unselected=True)
     assert approved_rules(approved).body.font_size_pt == 14
+
+
+def test_public_guideline_partial_coverage(tmp_path):
+    path = tmp_path / "public.txt"
+    path.write_text("Manuscript text should be double-spaced.\nDo not format text in multiple columns.")
+    bundle = build_guideline([path])
+    assert bundle.status == "draft" and not validate_bundle(bundle)["ready_for_formatting"]
+    spacing, columns = bundle.evidence
+    assert (spacing.path, spacing.value, spacing.location) == ("body.line_spacing", 2, "line:1")
+    assert "Partial coverage" in spacing.note and spacing.needs_confirmation
+    assert columns.path is None and columns.issue == "prohibition"
+
+
+@pytest.mark.parametrize("line", [
+    "Manuscript text should be double-spaced except captions.",
+    "Main text should not be single-spaced.",
+    "Manuscript text should be double-spaced for revised submissions only.",
+])
+def test_venue_conditions_do_not_become_unconditional(tmp_path, line):
+    path = tmp_path / "guide.txt"
+    path.write_text(line)
+    bundle = build_guideline([path])
+    assert bundle.evidence and not any(e.path and not e.issue for e in bundle.evidence)

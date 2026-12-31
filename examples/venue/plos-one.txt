@@ -1,0 +1,2 @@
+Manuscript text should be double-spaced.
+Do not format text in multiple columns.

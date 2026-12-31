@@ -25,3 +25,8 @@ examples/sample.docx
 /private/
 .coverage*
 .ruff_cache/
+
+# Only these three synthetic Word demos are published.
+!examples/submission/draft.docx
+!examples/submission/journal.docx
+!examples/submission/conference.docx

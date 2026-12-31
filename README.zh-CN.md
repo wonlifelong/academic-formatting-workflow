@@ -1,18 +1,34 @@
 # PaperLint
 
-**像检查代码一样检查论文。先看哪里要改，再决定是否排版。**
+**告诉智能体你想投哪本期刊，剩下的排版工作交给 PaperLint。**
 
-[English](README.md) · [快速上手](#quick-start) · [示例规则](rules/university.example.yaml) · [差异报告](examples/regression/complex-validation.json)
+[English](README.md) · [真实指南示例](examples/venue/README.md) · [安装](#安装) · [本地实操](#quick-start)
 
-哪一段还没改成 1.5 倍行距？为什么有两张“图 3”？刚刚统一了格式，表格里的数据还和原稿一样吗？
+把下面这段话发给能联网的智能体，换成你的期刊名即可。第一步不用发送论文。
 
-PaperLint 用一份可以反复使用的 YAML 规则检查 Word 论文，列出修改计划，再把排版后的副本与原稿逐项比较。**默认在本地运行，无需 API Key。**
+> 我要向 PLOS ONE 初投一篇研究论文。请先阅读 https://github.com/wonlifelong/academic-formatting-workflow 的 AGENTS.md 和 PaperLint Skill，查阅期刊官网最新投稿指南。给出来源链接，把能自动排版的要求和需要我手动核对的项目分开。先给我规则草稿，不要上传或修改论文。
 
-- **排版前**，找出格式不一致的段落，核对可能重复或跳号的图表。
-- **改稿时**，把建议直接留在 Word 原文旁。例如选中“重复三次”，提示作者说明是生物学重复还是技术重复。
-- **投稿前**，核对正文、表格、图片、公式和引用域的变化，同时查看哪些检查没有执行。
+投会议时加上**年份、赛道、双盲初稿或录用终稿**。例如“我要投某会议 2027 年主会长文，准备双盲初稿”。
 
-可以先看一份[合成论文样例](examples/regression/complex-original.docx)。它的[差异报告](examples/regression/complex-validation.json)列出了 **8 项预期修改、0 项意外修改，以及 6 项未执行或支持有限的检查**。也可以打开[排版后的副本](examples/regression/complex-formatted.docx)自行对照。
+以 [PLOS ONE 官方指南](https://journals.plos.org/plosone/s/submission-guidelines) 为例，智能体可以先整理出正文双倍行距的候选规则，同时提醒你核对单栏、页码与连续行号。官网没有指定唯一字号，就不应替你选一个。[查看原文摘录和草稿生成过程](examples/venue/README.md)
+
+网页检索由智能体完成，PaperLint 在本地处理规则和 Word 文件。只能聊天的智能体可以交付带出处的清单。实际排版还需要本地 CLI 或 MCP、你确认规则，以及预览后的写入批准。
+
+## 同一篇 Word 论文，换两种版式
+
+下面演示两套自定义规则，不套用上面的 PLOS ONE 指南。[查看原稿](examples/submission/draft.png)
+
+假设期刊编辑要求双倍行距，方便逐行审稿。会议只收一页短文，希望正文紧凑、标题居中。拿同一份[城市树荫与路面温度的模拟稿](examples/submission/draft.docx)，换一份规则文件，看看表 1 和第二节分别移到了哪里。
+
+| 期刊审稿版 · [下载 Word](examples/submission/journal.docx) | 会议短文版 · [下载 Word](examples/submission/conference.docx) |
+| --- | --- |
+| ![期刊稿，正文双倍行距，题注左对齐](examples/submission/journal.png) | ![会议稿，正文单倍行距，标题与题注居中](examples/submission/conference.png) |
+| 12 磅正文，首行缩进 24 磅，四边留白 3 厘米 | 10 磅正文，两端对齐，四边留白 2 厘米 |
+| [查看期刊规则](examples/submission/journal.yaml) | [查看会议规则](examples/submission/conference.yaml) |
+
+两图均由本机 Microsoft Word 导出，按相同比例截取第一页上部。稿件数据为虚构，两套版式均为教学示例。**PaperLint 默认离线运行，无需 API Key。**
+
+> **要投双栏会议？** 先从主办方下载 Word 模板，保留原有分节、栏宽和作者区。PaperLint 当前不会把单栏稿自动转换为双栏，也不会自动压到指定页数。对已排好版的模板，先只检查正文，避免全局改动页边距。
 
 ## 使用前请阅读
 
@@ -21,15 +37,6 @@ PaperLint 用一份可以反复使用的 YAML 规则检查 Word 论文，列出�
 > 示例规则未经学校或期刊官方背书。工具无法认定学术诚信、研究方法正确性或投稿合规性，也不保证录用、毕业或通过查重。请依据研究原始记录和实际适用的规范核实每条 AI 建议，由作者决定是否采纳并完成最终审核。
 >
 > **请保护未发表论文。** 副本可能保留作者身份、历史批注、修订和隐藏内容，报告与规则草稿也可能含原文。请勿将这些材料上传到公开 Issue、日志或代码仓库。外部审阅及 Agent 宿主均可能传输敏感信息，分享前请确认权限和接收方。详见[隐私与安全说明](SECURITY.md)和 [MIT 许可证中的无担保条款](LICENSE)。
-
-## 核心功能与状态
-
-| 状态 | 范围 |
-| --- | --- |
-| 已实现 implemented | DOCX 解析、部分继承样式检查、排版计划、支持范围内的 Word 原生批注、OOXML 差异报告、CLI 和十个 stdio MCP 工具。 |
-| 实验性 experimental | 段落角色和编号推断，标点、单位、缩写及引用候选，规范提取，离线和可选模型审阅。 |
-| 已规划 planned | 图形化修改审阅、扩大经授权的真实文档回归样本库。 |
-| 未验证 unverified | Word 桌面排版、Zotero 刷新、真实模型输出、第三方 Agent 宿主以及完整系统和 Python 版本矩阵。 |
 
 ## 安装
 
@@ -57,6 +64,36 @@ paperlint --help
 ```
 
 ## Quick Start
+
+在[安装](#安装)完成后，从项目根目录打开终端。先看计划，这一步不会写入 Word 文件。
+
+```bash
+cd examples/submission
+paperlint format draft.docx --rules journal.yaml --dry-run
+paperlint format draft.docx --rules conference.yaml --dry-run
+```
+
+这次实测，期刊版列出 23 项修改，会议版列出 28 项。它们是属性修改数，不代表论文有这么多错误。确认计划后分别导出副本。
+
+```bash
+paperlint format draft.docx --rules journal.yaml --output my-journal.docx
+paperlint format draft.docx --rules conference.yaml --output my-conference.docx
+paperlint validate draft.docx my-journal.docx --policy format
+paperlint validate draft.docx my-conference.docx --policy format
+cd ../..
+```
+
+**怎么判断排对了？** 在 Word 中打开两份副本，对照第一节的行距和表题位置。再看表 1 第一行，West gate 的两个数值应仍为 27.2 和 35.6。最后检查验证报告中的意外变化和未执行项。
+
+**换成自己的投稿指南。** 复制一份 YAML。假如指南只要求正文 12 磅、1.5 倍行距，就只保留下面的规则。这里的正文默认指使用 Normal 样式的普通段落。遇到固定值 18 磅行距，不要写成 1.5 倍，请在 Word 中单独核对。
+
+```yaml
+body:
+  font_size_pt: 12
+  line_spacing: 1.5
+```
+
+### 另试一份带批注的例稿
 
 从干净的项目副本开始。生成器和 DOCX 输出都拒绝覆盖已有文件，重复操作时请换用新文件名。
 
@@ -139,3 +176,12 @@ paperlint-mcp-approve --help
 开发环境运行 `python -m pip install -e ".[dev,mcp]"`，再运行 `python -m pytest -q`。
 
 [Formatting](docs/formatting.md) · [Rule Builder](docs/rule-builder.md) · [Review](docs/review.md) · [Integrity](docs/integrity.md) · [Release audit](docs/release-audit.md) · [MIT](LICENSE)
+
+## 核心功能与状态
+
+| 状态 | 范围 |
+| --- | --- |
+| 已实现 implemented | DOCX 解析、部分继承样式检查、排版计划、支持范围内的 Word 原生批注、OOXML 差异报告、CLI 和十个 stdio MCP 工具。 |
+| 实验性 experimental | 段落角色和编号推断，标点、单位、缩写及引用候选，规范提取，离线和可选模型审阅。 |
+| 已规划 planned | 图形化修改审阅、扩大经授权的真实文档回归样本库。 |
+| 未验证 unverified | Word 桌面排版、Zotero 刷新、真实模型输出、第三方 Agent 宿主以及完整系统和 Python 版本矩阵。 |
