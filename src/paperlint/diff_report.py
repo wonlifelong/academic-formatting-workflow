@@ -3,6 +3,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from .local_output import private_output
+
 
 def display(value):
     if value is None:
@@ -93,6 +95,6 @@ def report_format(path: Path | None, selected=None):
 
 def write_diff(report, path, output_format=None):
     rendered = render_diff(report, report_format(path, output_format))
-    with path.open("x", encoding="utf-8", newline="\n") as stream:
+    with private_output(path) as stream:
         stream.write(rendered)
 

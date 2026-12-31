@@ -2,12 +2,12 @@
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from lxml import etree
 
+from .local_output import publish_copy
 from .models import PageRule, RuleSet
 from .parser import NS, parse_document, parse_xml
 from .styles import tag, val
@@ -290,8 +290,7 @@ def write_plan(source, output, plan):
             error.report.update(after=str(output), published=False)
             raise
         integrity.update(after=str(output), published=True)
-        with temp.open("rb") as reader, output.open("xb") as writer:
-            copyfileobj(reader, writer)
+        publish_copy(temp, output)
     return integrity
 
 

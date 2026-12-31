@@ -1,5 +1,11 @@
 # PaperLint Agent integration
 
+## Privacy boundary
+
+The approval directory argument shown to the host is a placeholder. The operator supplies the real directory locally. The trusted terminal shows the full endpoint, model and operation details where relevant. Do not treat a redacted preview as the complete approval record. Inspect the complete local dry run before approving large plans.
+
+Default inspections omit custom style names. Rule bundle validation returns counts for conflicts, schema issues, unresolved items and limitations, plus a boolean compile_error. Full evidence requires an explicit text release. Format previews redact string values and raw attributes. Relative paths, fingerprints, locations, structure and numeric findings may still identify a document. Use a dedicated workspace and read [SECURITY.md](../SECURITY.md).
+
 ## Install
 
 Use Python 3.11+ and create a virtual environment in the project. Activate it, then install the optional MCP feature:

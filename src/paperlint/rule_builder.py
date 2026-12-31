@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from .guideline_extract import extract
 from .guideline_parse import parse_segment
+from .local_output import private_output
 from .models import PageRule, ParagraphRule, RuleSet, TableRule
 from .yaml_rules import load_yaml
 
@@ -95,7 +96,7 @@ def read_bundle(path):
 def save_bundle(bundle, output):
     if output.suffix.lower() not in {".yaml", ".yml"}:
         raise ValueError("Rule bundle output must be YAML")
-    with output.open("x", encoding="utf-8", newline="\n") as stream:
+    with private_output(output) as stream:
         yaml.safe_dump(bundle.model_dump(mode="json"), stream, allow_unicode=True, sort_keys=False)
 
 

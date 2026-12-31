@@ -3,7 +3,6 @@ import re
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -13,6 +12,7 @@ from pydantic import ValidationError
 from .comment_anchors import anchor, existing_ranges, locate
 from .document import inspect_document
 from .integrity import IntegrityError, require_valid_source
+from .local_output import publish_copy
 from .review_adapters import OfflineReviewer
 from .review_integrity import verify_review
 from .review_models import (
@@ -27,10 +27,33 @@ from .review_models import (
 )
 
 
+def review_context(doc, structure, paragraphs, profile):
+    """Minimize adapter input. Do not flatten auxiliary stories into the prompt."""
+    def eligible(node):
+        return not node.xpath(".//w:vanish | .//w:webHidden | .//w:specVanish | .//w:txbxContent"
+                              " | .//w:ins | .//w:del | .//w:moveFrom | .//w:moveTo")
+
+    allowed = {i for i, p in enumerate(doc.paragraphs) if eligible(p._p)}
+    tables = []
+    for i, table in enumerate(doc.tables):
+        if not eligible(table._tbl):
+            continue
+        # Read physical cells once. Merged cells must not duplicate or shift data.
+        rows = [["".join(cell.xpath("./w:p/w:r/w:t/text()")) for cell in row.xpath("./w:tc")]
+                for row in table._tbl.xpath("./w:tr")]
+        tables.append({"location": f"table:{i}", "rows": rows})
+    return ReviewContext(profile=profile,
+                         paragraphs=[p for p in paragraphs if p.index in allowed],
+                         tables=tables,
+                         captions=[c for c in structure["captions"] if c["index"] in allowed])
+
+
 def review_manuscript(source: Path, output: Path, *, profile="academic",
                       adapter: ReviewAdapter | None = None) -> dict:
     if source.suffix.lower() != ".docx" or output.suffix.lower() != ".docx":
         raise ValueError("Review requires DOCX input and output")
+    if not output.parent.is_dir() or output.is_symlink():
+        raise ValueError("Review requires an existing output directory and a new regular file")
     if source.resolve() == output.resolve() or output.exists():
         raise ValueError("Output must be a new file")
     if profile != "academic":
@@ -55,17 +78,16 @@ def review_manuscript(source: Path, output: Path, *, profile="academic",
                             kind=structure["paragraphs"][i]["kind"])
             for i, p in enumerate(doc.paragraphs)
         ]
-        context = ReviewContext(profile=profile, paragraphs=paragraphs,
-                                tables=structure["table_items"], captions=structure["captions"])
+        context = review_context(doc, structure, paragraphs, profile)
         records = adapter.review(context)
         if not isinstance(records, list):
             raise TypeError("Review adapter must return a list of issues")
         if len(records) > 2000:
             raise ValueError("Review response exceeds the maximum number of issues")
-        by_id = {p.paragraph_id: p for p in paragraphs}
+        by_id = {p.paragraph_id: p for p in context.paragraphs}
         report = {"profile": profile, "provider": adapter.name, "output": str(output),
                   "document_sha256": sha256(snapshot).hexdigest(),
-                  "paragraph_count": len(paragraphs), "localized": [], "unlocated": [],
+                  "paragraph_count": len(paragraphs), "reviewed_paragraphs": len(context.paragraphs), "localized": [], "unlocated": [],
                   "duplicates": [], "received": len(records)}
         existing = set()
         for comment in doc.comments:
@@ -120,8 +142,7 @@ def review_manuscript(source: Path, output: Path, *, profile="academic",
             raise IntegrityError(report["integrity"])
         if source.read_bytes() != snapshot:
             raise ValueError("Source changed during review")
-        with candidate.open("rb") as reader, output.open("xb") as writer:
-            copyfileobj(reader, writer)
+        publish_copy(candidate, output)
         report["integrity"]["published"] = True
         report["comments_added"] = len(new_ids)
         report["unlocated_count"] = len(report["unlocated"])

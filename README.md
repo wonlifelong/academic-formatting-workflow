@@ -1,8 +1,26 @@
 # PaperLint
 
-[简体中文](README.zh-CN.md)
+**Lint your paper like code. Preview the fixes. Check what changed.**
 
-Lint an academic DOCX like source code. Inspect structure, preview formatting edits and check what survived the change. Semantic review runs separately. The default workflow works offline after installation.
+[简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Example rules](rules/university.example.yaml) · [Sample report](examples/regression/complex-validation.json)
+
+One paragraph still has the wrong line spacing. Two figures share a number. And did that last formatting pass change a value in Table 3?
+
+PaperLint checks academic Word documents against reusable YAML rules, previews proposed fixes and compares the result with your original. **The default workflow runs locally without an API key.**
+
+- **Before formatting**, find inconsistent styles and review possible numbering gaps.
+- **While revising**, leave native Word comments on specific passages, such as “three replicates” where the type of replication may need clarification.
+- **Before submission**, inspect changes to text, tables, images, equations and citation fields alongside checks the tool could not perform.
+
+In the [synthetic DOCX example](examples/regression/complex-original.docx), the [comparison report](examples/regression/complex-validation.json) lists **8 expected changes, 0 unexpected changes and 6 checks with limited or no coverage**. You can inspect the [formatted copy](examples/regression/complex-formatted.docx) yourself.
+
+## Important notice
+
+> **Pre-release software. Work on a copy and retain the original.** PaperLint can miss errors, raise false alarms or produce an unintended layout. A passing integrity check covers only the reported structural checks. Open the result in Word and verify data, equations, references, tracked changes and pagination before submission.
+>
+> Examples have no institutional endorsement. The tool cannot certify academic integrity, methodological correctness, compliance with a journal or acceptance. Check every AI suggestion against the original research and applicable rules. Authors make the final submission decisions.
+>
+> **Keep unpublished material private.** Review copies can retain identities, comments, revisions and hidden content. Reports and drafts can contain verbatim excerpts. Do not publish them in issues, logs or commits. External review and Agent hosts can transmit sensitive material. Confirm authorization and the recipient before sharing. Read the [privacy and security guide](SECURITY.md) and [MIT warranty disclaimer](LICENSE).
 
 ## Features and status
 

@@ -29,24 +29,38 @@ def safe_result(value, *, include_text=False):
         return value
     result = {}
     category = value.get("classification")
-    rule_id = value.get("rule_id", "")
     for key, item in value.items():
         sensitive = key in {"quote", "text", "original_requirement", "matched_text", "instruction",
-                            "segments", "cached_text", "detail"}
-        if key in {"before", "after"} and category and category != "formatting":
+                            "segments", "cached_text", "detail", "attributes_before", "attributes_after",
+                            "name", "style", "value", "values", "source_file", "note", "limitations"}
+        if key == "compile_error" and item:
             sensitive = True
-        if key in {"original_value", "expected_value"} and (
-            rule_id.startswith(("text.", "reference.", "caption.")) and isinstance(item, str)
-        ):
+        if key in {"original_value", "expected_value"} and isinstance(item, str):
+            sensitive = True
+        if key in {"before", "after"} and category:
             sensitive = True
         result[key] = REDACTED if sensitive and item is not None and not include_text else safe_result(item, include_text=include_text)
+    return result
+
+
+def validation_summary(bundle, *, include_text=False):
+    report = validate_bundle(bundle)
+    if include_text:
+        return report
+    # Evidence, conflicts and limitations may contain user-supplied free text.
+    result = {key: report[key] for key in (
+        "schema_valid", "status", "revision", "ready_for_formatting", "pending",
+        "accepted", "rejected", "unspecified_supported_fields")}
+    for key in ("conflicts", "schema_issues", "unresolved", "limitations"):
+        result[key] = len(report[key])
+    result["compile_error"] = bool(report["compile_error"])
     return result
 
 
 def summarized_inspection(data):
     paragraphs = []
     for item in data["paragraphs"]:
-        paragraphs.append({key: item[key] for key in ("index", "location", "style", "kind", "status", "heading_level", "paragraph_id", "anchor_text_length")})
+        paragraphs.append({key: item[key] for key in ("index", "location", "kind", "status", "heading_level", "paragraph_id", "anchor_text_length")})
         paragraphs[-1].update(text_length=len(item["text"]), run_count=len(item["runs"]))
     return {
         "paragraphs": paragraphs,
@@ -205,7 +219,7 @@ class PaperLintService:
             save_bundle(bundle, candidate)
             self.workspace.publish(candidate, destination, {".yaml", ".yml"})
             return {"output": destination, "status": "draft", "evidence_count": len(bundle.evidence),
-                    "validation": safe_result(validate_bundle(bundle)), "ready_for_formatting": False}
+                    "validation": validation_summary(bundle), "ready_for_formatting": False}
 
     def validate_rules(self, rules, include_text=False, request_id=None):
         item = self.input(rules, RULES)
@@ -216,10 +230,10 @@ class PaperLintService:
             path = item.stage(Path(tmp))
             raw = load_yaml(path.read_text(encoding="utf-8-sig")) if path.suffix != ".json" else json.loads(path.read_text(encoding="utf-8-sig"))
             if isinstance(raw, dict) and raw.get("kind") == FORMAT:
-                return {**binding, "validation": safe_result(validate_bundle(Bundle.model_validate(raw)), include_text=include_text)}
+                return {**binding, "validation": validation_summary(Bundle.model_validate(raw), include_text=include_text)}
             config = RuleSet.load(path)
             return {**binding, "validation": {"schema_valid": True, "status": "direct_rules",
-                                                "ready_for_formatting": True, "name": config.name}}
+                                                "ready_for_formatting": True, "name": config.name if include_text else REDACTED}}
 
     def review_document(self, source, output, profile="academic", provider="offline", request_id=None):
         if profile != "academic":
@@ -233,7 +247,7 @@ class PaperLintService:
             adapter = OpenAICompatibleReviewer(enabled=True)
             disclosure = {"external_transfer": True, "provider": provider, "endpoint": adapter.base_url,
                           "model": adapter.model,
-                          "data_scope": "Top-level manuscript text, extracted table text and captions"}
+                          "data_scope": "Main body paragraphs, top-level body tables and captions. May include personal data."}
         else:
             raise AccessError("Unsupported review provider")
         original = self.input(source)

@@ -6,3 +6,22 @@ __pycache__/
 dist/
 build/
 examples/sample.docx
+
+# Local credentials, manuscripts and generated review material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.docx
+*.docm
+*.pdf
+*.draft.yaml
+*.draft.yml
+/changes.html
+/draft.yaml
+/reports/
+/manuscripts/
+/private/
+.coverage*
+.ruff_cache/

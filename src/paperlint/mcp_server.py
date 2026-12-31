@@ -69,7 +69,7 @@ def invoke(operation, method, *args, **kwargs):
         return response({"ok": False, "status": "blocked",
                          "error": {"code": "access_or_approval_denied", "message": str(error)}}, error=True)
     except ValidationError as error:
-        issues = [{"location": ".".join(str(part) for part in issue["loc"]), "type": issue["type"]}
+        issues = [{"location": "rule input", "type": issue["type"]}
                   for issue in error.errors(include_input=False, include_context=False, include_url=False)]
         return response({"ok": False, "status": "error", "error": {"code": "schema_validation_failed",
                          "message": "Input or rule schema validation failed.", "issues": issues}}, error=True)
@@ -85,7 +85,7 @@ def invoke(operation, method, *args, **kwargs):
         message = str(error)
         if message.startswith(("Rule bundle is draft", "Approved rule bundle changed", "No accepted executable rules",
                                "Set PAPERLINT_API_KEY", "API base must", "Manuscript exceeds")):
-            safe_message = message
+            safe_message = message.split(":", 1)[0]
         else:
             safe_message = "Operation rejected. Check document, rule schema and requested parameters locally."
         return response({"ok": False, "status": "error",

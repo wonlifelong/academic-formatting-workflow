@@ -144,3 +144,17 @@ def test_second_identical_quote_uses_exact_offset(tmp_path):
     assert review_manuscript(path, out, adapter=Reviewer())["comments_added"] == 1
     marker = Document(out).paragraphs[0]._p.xpath("w:commentRangeStart")[0]
     assert "".join(marker.xpath("preceding-sibling::*[local-name()='r']/*[local-name()='t']/text()")) == "😀same / "
+
+
+def test_private_output_failure_cleanup_and_exclusive_creation(tmp_path):
+    from paperlint.local_output import private_output
+
+    target = tmp_path / "draft.yaml"
+    with pytest.raises(OSError, match="simulated"), private_output(target) as stream:
+        stream.write("confidential")
+        raise OSError("simulated write failure")
+    assert not target.exists()
+    target.write_text("existing")
+    with pytest.raises(FileExistsError), private_output(target):
+        pytest.fail("existing target opened")
+    assert target.read_text() == "existing"

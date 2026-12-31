@@ -17,6 +17,8 @@ $env:PAPERLINT_MODEL = "your-model"
 paperlint review manuscript.docx --profile academic --output reviewed.docx --provider openai-compatible --enable-external
 ```
 
+The review context includes selected top-level body paragraphs and captions, and direct paragraph text from physical cells of top-level body tables. It excludes auxiliary stories and blocks containing explicit hidden-run markers, tracked text changes or text boxes. Formatting inherited from styles or fields may still expose text that looks hidden in Word. This filter does not anonymize documents. Tables with complex structure can be incomplete. Compare paragraph_count and reviewed_paragraphs for coverage.
+
 Provider selection and --enable-external are both required. Environment variables alone do not authorize external transmission. The configured service receives manuscript top-level text and its structural context (table text, captions). Review has a 160,000-character serialized context limit; larger manuscripts are rejected before transmission. HTTPS is required except explicitly configured loopback HTTP. Redirects are disabled. No API credentials are written to reports, prompts or comments. There are no external tools or citation retrieval in the review adapter.
 
 ## Profile

@@ -165,7 +165,9 @@ def test_external_review_requires_server_opt_in_and_local_receipt(workspace, mon
         service.review_document("source.docx", "reviewed.docx", provider="openai-compatible")
     assert not calls and not (root / "reviewed.docx").exists()
     details = pending.value.view["details"]
-    assert details["external_transfer"] is True and details["endpoint"] == FakeExternal.base_url
+    assert details["external_transfer"] is True and "endpoint" not in details and "model" not in details
+    record = json.loads((approvals / (pending.value.view["request_id"] + ".request.json")).read_text(encoding="utf-8"))
+    assert record["details"]["endpoint"] == FakeExternal.base_url
     identifier = pending.value.view["request_id"]
     assert human_test_approval(approvals, identifier)
     result = service.review_document("source.docx", "reviewed.docx", provider="openai-compatible", request_id=identifier)
@@ -297,3 +299,27 @@ def test_integrity_result_redaction(workspace):
     assert human_test_approval(approvals, identifier)
     disclosed = service.validate_document("source.docx", "changed.docx", include_text=True, request_id=identifier)
     assert "Confidential replacement" in json.dumps(disclosed)
+
+
+def test_default_metadata_does_not_disclose_custom_names_or_approval_path(workspace):
+    from docx.enum.style import WD_STYLE_TYPE
+
+    root, approvals = workspace
+    service = PaperLintService(root, approvals)
+    doc = Document(root / "source.docx")
+    style = doc.styles.add_style("PrivateReviewerName", WD_STYLE_TYPE.PARAGRAPH)
+    doc.add_paragraph("private text", style)
+    doc.paragraphs[0].runs[0].font.name = "PrivateFontName"
+    doc.save(root / "source.docx")
+    (root / "rules.yaml").write_text("name: PrivateLabName\nbody: {font_name: PrivateTargetFont}")
+    results = [
+        service.inspect_document("source.docx"),
+        service.validate_rules("rules.yaml"),
+        service.preview_format("source.docx", "output.docx", "rules.yaml"),
+    ]
+    encoded = json.dumps(results)
+    for secret in ["PrivateReviewerName", "PrivateLabName", "PrivateFontName", "PrivateTargetFont",
+                   json.dumps(str(approvals))[1:-1]]:
+        assert secret not in encoded
+    assert results[2]["plan"]["change_count"] > 0
+    assert not (root / "output.docx").exists()

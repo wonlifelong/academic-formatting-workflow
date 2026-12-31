@@ -1,9 +1,9 @@
 from pathlib import Path
-from shutil import copyfileobj
 from tempfile import TemporaryDirectory
 
 from .document import open_document
 from .integrity import IntegrityError, require_integrity, require_valid_source
+from .local_output import publish_copy
 from .models import RuleSet
 from .rules import lint
 
@@ -22,8 +22,7 @@ def save_verified(source: Path, output: Path, doc, *, new_comment_ids=()) -> dic
             error.report.update(after=str(output), published=False)
             raise
         result.update(after=str(output), published=True)
-        with temporary.open("rb") as reader, output.open("xb") as writer:
-            copyfileobj(reader, writer)
+        publish_copy(temporary, output)
     return result
 
 

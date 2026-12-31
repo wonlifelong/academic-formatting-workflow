@@ -79,10 +79,11 @@ class ApprovalStore:
     def view(self, request):
         identifier = request["id"]
         return {"request_id": identifier, "operation": request["operation"],
-                "expires_at_unix": request["expires_at"], "details": request["details"],
+                "expires_at_unix": request["expires_at"], "details": {k: v for k, v in request["details"].items()
+                            if k not in {"planned_change_sample", "ranges", "endpoint", "model"}},
                 "status": "approval_required",
                 "user_action": {"command": "paperlint-mcp-approve",
-                                "arguments": ["--approval-dir", str(self.directory), "--request", identifier],
+                                "arguments": ["--approval-dir", "<private-directory>", "--request", identifier],
                                 "instruction": "The human user must run this command in a separate trusted terminal. "
                                                "The agent must not run it or enter the confirmation challenge."}}
 
@@ -146,7 +147,7 @@ def approve_request(directory, identifier, *, input_fn=input, output_fn=print):
     if not re.fullmatch(r"[A-F0-9]{6}", request.get("challenge", "")):
         raise AccessError("Invalid local approval challenge")
     output_fn(json.dumps({"operation": request["operation"], "details": request["details"]},
-                         indent=2, ensure_ascii=False))
+                         indent=2, ensure_ascii=True))
     challenge = request["challenge"]
     answer = input_fn(f"To explicitly approve this exact operation, type APPROVE {challenge}: ")
     if answer != f"APPROVE {challenge}":

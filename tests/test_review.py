@@ -225,3 +225,39 @@ def test_unsupported_hyperlink_is_unlocated(tmp_path):
     assert result["unlocated_count"] == 1
     assert output.read_bytes() == source.read_bytes()
 
+
+
+def test_review_context_excludes_other_stories_and_hidden_runs(tmp_path, monkeypatch):
+    from docx.shared import Inches
+
+    doc = Document()
+    doc.add_paragraph("Visible paragraph")
+    doc.add_paragraph("HiddenSecret").runs[0].font.hidden = True
+    doc.add_table(1, 1).cell(0, 0).text = "Visible cell"
+    doc.sections[0].header.add_table(1, 1, Inches(3)).cell(0, 0).text = "HeaderSecret"
+    doc.sections[0].footer.add_paragraph("Figure 4 FooterSecret", "Caption")
+    path = tmp_path / "input.docx"
+    doc.save(path)
+    monkeypatch.setenv("PAPERLINT_API_KEY", "dummy")
+    monkeypatch.setenv("PAPERLINT_MODEL", "mock")
+    calls = []
+
+    def transport(payload):
+        calls.append(payload["messages"][1]["content"])
+        return {"choices": [{"message": {"content": '{"issues":[]}'}}]}
+
+    adapter = OpenAICompatibleReviewer(enabled=True, transport=transport)
+    review_manuscript(path, tmp_path / "reviewed.docx", adapter=adapter)
+    assert len(calls) == 1
+    assert "Visible paragraph" in calls[0] and "Visible cell" in calls[0]
+    assert "Secret" not in calls[0]
+
+
+def test_no_provider_call_for_missing_output_directory(tmp_path):
+    source = tmp_path / "source.docx"
+    Document().save(source)
+    calls = []
+    with pytest.raises((ValueError, OSError)):
+        review_manuscript(source, tmp_path / "missing" / "output.docx",
+                          adapter=MockLLM(lambda c: calls.append(c) or []))
+    assert not calls
