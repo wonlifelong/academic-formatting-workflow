@@ -1,0 +1,337 @@
+{
+  "policy": "format",
+  "before": "synthetic-before.docx",
+  "after": "synthetic-after.docx",
+  "changed_parts": [
+    "word/document.xml"
+  ],
+  "all_changed_parts": [
+    "word/document.xml"
+  ],
+  "changes": [
+    {
+      "category": "table",
+      "classification": "content",
+      "location": "word/document.xml#/document[1]/body[1]/tbl[1]/row[1]/cell[1]",
+      "change": "modified",
+      "before": {
+        "paragraphs": [
+          "0.05"
+        ],
+        "grid_span": null,
+        "vertical_merge": null
+      },
+      "after": {
+        "paragraphs": [
+          "0.06"
+        ],
+        "grid_span": null,
+        "vertical_merge": null
+      },
+      "expected": false,
+      "reason": null,
+      "risk": "high"
+    },
+    {
+      "category": "text",
+      "classification": "content",
+      "location": "word/document.xml#/document[1]/body[1]/tbl[1]/tr[1]/tc[1]/p[1]",
+      "change": "modified",
+      "before": "0.05",
+      "after": "0.06",
+      "expected": false,
+      "reason": null,
+      "risk": "high"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[1]/r[1]/rPr[1]/sz[1]",
+      "change": "modified",
+      "before": {
+        "val": "18"
+      },
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "structure",
+      "classification": "content",
+      "location": "word/document.xml",
+      "change": "modified",
+      "before": "b0f30c062bd707f54ed60302bc5094b69afe426404aa5768001c2dcef6bb1441",
+      "after": "96179b87b4b70ac9984639d677ba17afdef09179bd5f6f1359537a9b684b0831",
+      "expected": false,
+      "reason": "Protected XML differs after normalizing allowed changes",
+      "risk": "high"
+    }
+  ],
+  "inventory": {
+    "before": {
+      "paragraphs": 2,
+      "field_count": 0,
+      "footnote_references": 0,
+      "endnote_references": 0,
+      "drawing_objects": 0,
+      "image_instances": 0,
+      "embedded_media_parts": 0,
+      "formulas": 0,
+      "tables": 1,
+      "zotero_fields": 0,
+      "sections": 1,
+      "bookmarks": 0,
+      "footnotes": 0,
+      "endnotes": 0,
+      "footnote_entries": 0,
+      "endnote_entries": 0,
+      "headers": 0,
+      "footers": 0,
+      "comments": 0,
+      "revisions": 0
+    },
+    "after": {
+      "paragraphs": 2,
+      "field_count": 0,
+      "footnote_references": 0,
+      "endnote_references": 0,
+      "drawing_objects": 0,
+      "image_instances": 0,
+      "embedded_media_parts": 0,
+      "formulas": 0,
+      "tables": 1,
+      "zotero_fields": 0,
+      "sections": 1,
+      "bookmarks": 0,
+      "footnotes": 0,
+      "endnotes": 0,
+      "footnote_entries": 0,
+      "endnote_entries": 0,
+      "headers": 0,
+      "footers": 0,
+      "comments": 0,
+      "revisions": 0
+    }
+  },
+  "package_validation": {
+    "before": {
+      "valid": true,
+      "checks": [
+        {
+          "check_id": "zip_container",
+          "status": "passed"
+        },
+        {
+          "check_id": "content_types",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationships",
+          "status": "passed"
+        },
+        {
+          "check_id": "xml_well_formed",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationship_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "section_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "note_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "bookmark_pairs",
+          "status": "passed"
+        },
+        {
+          "check_id": "comment_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "field_structure",
+          "status": "passed"
+        },
+        {
+          "check_id": "cross_reference_targets",
+          "status": "passed"
+        }
+      ],
+      "issues": [],
+      "unsupported_checks": []
+    },
+    "after": {
+      "valid": true,
+      "checks": [
+        {
+          "check_id": "zip_container",
+          "status": "passed"
+        },
+        {
+          "check_id": "content_types",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationships",
+          "status": "passed"
+        },
+        {
+          "check_id": "xml_well_formed",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationship_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "section_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "note_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "bookmark_pairs",
+          "status": "passed"
+        },
+        {
+          "check_id": "comment_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "field_structure",
+          "status": "passed"
+        },
+        {
+          "check_id": "cross_reference_targets",
+          "status": "passed"
+        }
+      ],
+      "issues": [],
+      "unsupported_checks": []
+    }
+  },
+  "comparison_status": "executed",
+  "valid": false,
+  "expected_changes": [
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[1]/r[1]/rPr[1]/sz[1]",
+      "change": "modified",
+      "before": {
+        "val": "18"
+      },
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    }
+  ],
+  "unexpected_changes": [
+    {
+      "category": "table",
+      "classification": "content",
+      "location": "word/document.xml#/document[1]/body[1]/tbl[1]/row[1]/cell[1]",
+      "change": "modified",
+      "before": {
+        "paragraphs": [
+          "0.05"
+        ],
+        "grid_span": null,
+        "vertical_merge": null
+      },
+      "after": {
+        "paragraphs": [
+          "0.06"
+        ],
+        "grid_span": null,
+        "vertical_merge": null
+      },
+      "expected": false,
+      "reason": null,
+      "risk": "high"
+    },
+    {
+      "category": "text",
+      "classification": "content",
+      "location": "word/document.xml#/document[1]/body[1]/tbl[1]/tr[1]/tc[1]/p[1]",
+      "change": "modified",
+      "before": "0.05",
+      "after": "0.06",
+      "expected": false,
+      "reason": null,
+      "risk": "high"
+    },
+    {
+      "category": "structure",
+      "classification": "content",
+      "location": "word/document.xml",
+      "change": "modified",
+      "before": "b0f30c062bd707f54ed60302bc5094b69afe426404aa5768001c2dcef6bb1441",
+      "after": "96179b87b4b70ac9984639d677ba17afdef09179bd5f6f1359537a9b684b0831",
+      "expected": false,
+      "reason": "Protected XML differs after normalizing allowed changes",
+      "risk": "high"
+    }
+  ],
+  "unsupported_checks": [
+    {
+      "check_id": "word_rendering",
+      "status": "not_run",
+      "reason": "Microsoft Word rendering and pagination were not executed."
+    },
+    {
+      "check_id": "full_ooxml_xsd",
+      "status": "not_run",
+      "reason": "Full ECMA-376/ISO 29500 schema and compatibility validation was not executed."
+    },
+    {
+      "check_id": "field_evaluation",
+      "status": "not_run",
+      "reason": "Word field recalculation, REF target display and Zotero citation refresh were not executed."
+    },
+    {
+      "check_id": "zotero_semantics",
+      "status": "not_run",
+      "reason": "Zotero field instructions are compared verbatim; reference database and CSL metadata validity were not evaluated."
+    },
+    {
+      "check_id": "external_targets",
+      "status": "not_run",
+      "reason": "External relationship targets are not contacted or validated for reachability."
+    },
+    {
+      "check_id": "visual_equivalence",
+      "status": "not_run",
+      "reason": "Font substitution, image display and mathematical visual equivalence were not evaluated."
+    }
+  ],
+  "validation_scope": "ooxml_structural",
+  "status": "blocked",
+  "word_rendering": {
+    "status": "not_run",
+    "verified": false
+  },
+  "summary": {
+    "total": 4,
+    "formatting": 1,
+    "content": 3,
+    "annotation": 0,
+    "unexpected": 3,
+    "expected": 1,
+    "unsupported": 6
+  },
+  "example": "Synthetic blocked table-data change."
+}

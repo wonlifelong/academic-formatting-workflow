@@ -1,0 +1,488 @@
+{
+  "policy": "format",
+  "before": "complex-original.docx",
+  "after": "complex-formatted.docx",
+  "changed_parts": [],
+  "all_changed_parts": [
+    "word/document.xml"
+  ],
+  "changes": [
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[12]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[12]/r[1]/rPr[1]/sz[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[13]/pPr[1]/sectPr[1]/pgMar[1]",
+      "change": "modified",
+      "before": {
+        "bottom": "1440",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1800",
+        "right": "1800",
+        "top": "1440"
+      },
+      "after": {
+        "bottom": "1701",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1701",
+        "right": "1701",
+        "top": "1701"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[2]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[2]/r[1]/rPr[1]/sz[1]",
+      "change": "modified",
+      "before": {
+        "val": "18"
+      },
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[3]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[3]/r[1]/rPr[1]/sz[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/sectPr[1]/pgMar[1]",
+      "change": "modified",
+      "before": {
+        "bottom": "1440",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1800",
+        "right": "1800",
+        "top": "1440"
+      },
+      "after": {
+        "bottom": "1701",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1701",
+        "right": "1701",
+        "top": "1701"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    }
+  ],
+  "inventory": {
+    "before": {
+      "paragraphs": 32,
+      "field_count": 3,
+      "footnote_references": 1,
+      "endnote_references": 1,
+      "drawing_objects": 2,
+      "image_instances": 2,
+      "embedded_media_parts": 1,
+      "formulas": 1,
+      "tables": 2,
+      "zotero_fields": 2,
+      "sections": 2,
+      "bookmarks": 1,
+      "footnotes": 1,
+      "endnotes": 1,
+      "footnote_entries": 3,
+      "endnote_entries": 3,
+      "headers": 2,
+      "footers": 2,
+      "comments": 1,
+      "revisions": 2
+    },
+    "after": {
+      "paragraphs": 32,
+      "field_count": 3,
+      "footnote_references": 1,
+      "endnote_references": 1,
+      "drawing_objects": 2,
+      "image_instances": 2,
+      "embedded_media_parts": 1,
+      "formulas": 1,
+      "tables": 2,
+      "zotero_fields": 2,
+      "sections": 2,
+      "bookmarks": 1,
+      "footnotes": 1,
+      "endnotes": 1,
+      "footnote_entries": 3,
+      "endnote_entries": 3,
+      "headers": 2,
+      "footers": 2,
+      "comments": 1,
+      "revisions": 2
+    }
+  },
+  "package_validation": {
+    "before": {
+      "valid": true,
+      "checks": [
+        {
+          "check_id": "zip_container",
+          "status": "passed"
+        },
+        {
+          "check_id": "content_types",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationships",
+          "status": "passed"
+        },
+        {
+          "check_id": "xml_well_formed",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationship_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "section_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "note_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "bookmark_pairs",
+          "status": "passed"
+        },
+        {
+          "check_id": "comment_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "field_structure",
+          "status": "passed"
+        },
+        {
+          "check_id": "cross_reference_targets",
+          "status": "passed"
+        }
+      ],
+      "issues": [],
+      "unsupported_checks": []
+    },
+    "after": {
+      "valid": true,
+      "checks": [
+        {
+          "check_id": "zip_container",
+          "status": "passed"
+        },
+        {
+          "check_id": "content_types",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationships",
+          "status": "passed"
+        },
+        {
+          "check_id": "xml_well_formed",
+          "status": "passed"
+        },
+        {
+          "check_id": "relationship_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "section_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "note_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "bookmark_pairs",
+          "status": "passed"
+        },
+        {
+          "check_id": "comment_references",
+          "status": "passed"
+        },
+        {
+          "check_id": "field_structure",
+          "status": "passed"
+        },
+        {
+          "check_id": "cross_reference_targets",
+          "status": "passed"
+        }
+      ],
+      "issues": [],
+      "unsupported_checks": []
+    }
+  },
+  "comparison_status": "executed",
+  "valid": true,
+  "expected_changes": [
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[12]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[12]/r[1]/rPr[1]/sz[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[13]/pPr[1]/sectPr[1]/pgMar[1]",
+      "change": "modified",
+      "before": {
+        "bottom": "1440",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1800",
+        "right": "1800",
+        "top": "1440"
+      },
+      "after": {
+        "bottom": "1701",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1701",
+        "right": "1701",
+        "top": "1701"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[2]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[2]/r[1]/rPr[1]/sz[1]",
+      "change": "modified",
+      "before": {
+        "val": "18"
+      },
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[3]/pPr[1]/spacing[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/p[3]/r[1]/rPr[1]/sz[1]",
+      "change": "added",
+      "before": null,
+      "after": {
+        "val": "24"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    },
+    {
+      "category": "formatting",
+      "classification": "formatting",
+      "location": "word/document.xml#/document[1]/body[1]/sectPr[1]/pgMar[1]",
+      "change": "modified",
+      "before": {
+        "bottom": "1440",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1800",
+        "right": "1800",
+        "top": "1440"
+      },
+      "after": {
+        "bottom": "1701",
+        "footer": "720",
+        "gutter": "0",
+        "header": "720",
+        "left": "1701",
+        "right": "1701",
+        "top": "1701"
+      },
+      "expected": true,
+      "reason": null,
+      "risk": "low"
+    }
+  ],
+  "unexpected_changes": [],
+  "unsupported_checks": [
+    {
+      "check_id": "word_rendering",
+      "status": "not_run",
+      "reason": "Microsoft Word rendering and pagination were not executed."
+    },
+    {
+      "check_id": "full_ooxml_xsd",
+      "status": "not_run",
+      "reason": "Full ECMA-376/ISO 29500 schema and compatibility validation was not executed."
+    },
+    {
+      "check_id": "field_evaluation",
+      "status": "not_run",
+      "reason": "Word field recalculation, REF target display and Zotero citation refresh were not executed."
+    },
+    {
+      "check_id": "zotero_semantics",
+      "status": "not_run",
+      "reason": "Zotero field instructions are compared verbatim; reference database and CSL metadata validity were not evaluated."
+    },
+    {
+      "check_id": "external_targets",
+      "status": "not_run",
+      "reason": "External relationship targets are not contacted or validated for reachability."
+    },
+    {
+      "check_id": "visual_equivalence",
+      "status": "not_run",
+      "reason": "Font substitution, image display and mathematical visual equivalence were not evaluated."
+    }
+  ],
+  "validation_scope": "ooxml_structural",
+  "status": "passed_structural_checks",
+  "word_rendering": {
+    "status": "not_run",
+    "verified": false
+  },
+  "summary": {
+    "total": 8,
+    "formatting": 8,
+    "content": 0,
+    "annotation": 0,
+    "unexpected": 0,
+    "expected": 8,
+    "unsupported": 6
+  },
+  "published": true
+}

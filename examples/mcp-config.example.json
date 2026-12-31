@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "paperlint": {
+      "command": "C:/path/to/PaperLint/.venv/Scripts/paperlint-mcp.exe",
+      "args": [
+        "--root",
+        "C:/paperlint-workspace",
+        "--approval-dir",
+        "C:/paperlint-private-approvals"
+      ]
+    }
+  }
+}

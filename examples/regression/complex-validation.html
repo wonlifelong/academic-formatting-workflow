@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperLint integrity report</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#182331}main{max-width:1200px;margin:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #ccd4de;padding:.55rem;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}th{background:#eef2f6}.unexpected{background:#fff0ee}.pass{color:#176339}.blocked{color:#a7281c}.summary{display:flex;gap:1rem;flex-wrap:wrap}p{overflow-wrap:anywhere}</style></head><body><main>
+<h1>PaperLint integrity report</h1>
+<h2 class="pass">STRUCTURAL PASS</h2>
+<p>Scope: OOXML structural validation; Microsoft Word rendering not executed.</p>
+<p>Policy: format</p><p>Before: complex-original.docx<br>After: complex-formatted.docx</p>
+<div class="summary"><p><strong>total</strong> 8</p><p><strong>formatting</strong> 8</p><p><strong>content</strong> 0</p><p><strong>annotation</strong> 0</p><p><strong>unexpected</strong> 0</p><p><strong>expected</strong> 8</p><p><strong>unsupported</strong> 6</p></div>
+<table><thead><tr><th>Class</th><th>Category</th><th>Location</th><th>Change</th><th>Before</th><th>After</th><th>Expected</th><th>Reason</th></tr></thead><tbody>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[12]/pPr[1]/spacing[1]</td><td>added</td><td>—</td><td>{&quot;line&quot;: &quot;360&quot;, &quot;lineRule&quot;: &quot;auto&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[12]/r[1]/rPr[1]/sz[1]</td><td>added</td><td>—</td><td>{&quot;val&quot;: &quot;24&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[13]/pPr[1]/sectPr[1]/pgMar[1]</td><td>modified</td><td>{&quot;bottom&quot;: &quot;1440&quot;, &quot;footer&quot;: &quot;720&quot;, &quot;gutter&quot;: &quot;0&quot;, &quot;header&quot;: &quot;720&quot;, &quot;left&quot;: &quot;1800&quot;, &quot;right&quot;: &quot;1800&quot;, &quot;top&quot;: &quot;1440&quot;}</td><td>{&quot;bottom&quot;: &quot;1701&quot;, &quot;footer&quot;: &quot;720&quot;, &quot;gutter&quot;: &quot;0&quot;, &quot;header&quot;: &quot;720&quot;, &quot;left&quot;: &quot;1701&quot;, &quot;right&quot;: &quot;1701&quot;, &quot;top&quot;: &quot;1701&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[2]/pPr[1]/spacing[1]</td><td>added</td><td>—</td><td>{&quot;line&quot;: &quot;360&quot;, &quot;lineRule&quot;: &quot;auto&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[2]/r[1]/rPr[1]/sz[1]</td><td>modified</td><td>{&quot;val&quot;: &quot;18&quot;}</td><td>{&quot;val&quot;: &quot;24&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[3]/pPr[1]/spacing[1]</td><td>added</td><td>—</td><td>{&quot;line&quot;: &quot;360&quot;, &quot;lineRule&quot;: &quot;auto&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[3]/r[1]/rPr[1]/sz[1]</td><td>added</td><td>—</td><td>{&quot;val&quot;: &quot;24&quot;}</td><td>true</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/sectPr[1]/pgMar[1]</td><td>modified</td><td>{&quot;bottom&quot;: &quot;1440&quot;, &quot;footer&quot;: &quot;720&quot;, &quot;gutter&quot;: &quot;0&quot;, &quot;header&quot;: &quot;720&quot;, &quot;left&quot;: &quot;1800&quot;, &quot;right&quot;: &quot;1800&quot;, &quot;top&quot;: &quot;1440&quot;}</td><td>{&quot;bottom&quot;: &quot;1701&quot;, &quot;footer&quot;: &quot;720&quot;, &quot;gutter&quot;: &quot;0&quot;, &quot;header&quot;: &quot;720&quot;, &quot;left&quot;: &quot;1701&quot;, &quot;right&quot;: &quot;1701&quot;, &quot;top&quot;: &quot;1701&quot;}</td><td>true</td><td>—</td></tr>
+</tbody></table><h2>Checks not executed or not fully supported</h2><ul>
+<li>word_rendering — not_run: Microsoft Word rendering and pagination were not executed.</li>
+<li>full_ooxml_xsd — not_run: Full ECMA-376/ISO 29500 schema and compatibility validation was not executed.</li>
+<li>field_evaluation — not_run: Word field recalculation, REF target display and Zotero citation refresh were not executed.</li>
+<li>zotero_semantics — not_run: Zotero field instructions are compared verbatim; reference database and CSL metadata validity were not evaluated.</li>
+<li>external_targets — not_run: External relationship targets are not contacted or validated for reachability.</li>
+<li>visual_equivalence — not_run: Font substitution, image display and mathematical visual equivalence were not evaluated.</li>
+</ul>
+<h2>Before package checks</h2><ul>
+<li>zip_container: passed</li>
+<li>content_types: passed</li>
+<li>relationships: passed</li>
+<li>xml_well_formed: passed</li>
+<li>relationship_references: passed</li>
+<li>section_references: passed</li>
+<li>note_references: passed</li>
+<li>bookmark_pairs: passed</li>
+<li>comment_references: passed</li>
+<li>field_structure: passed</li>
+<li>cross_reference_targets: passed</li>
+</ul>
+<h2>After package checks</h2><ul>
+<li>zip_container: passed</li>
+<li>content_types: passed</li>
+<li>relationships: passed</li>
+<li>xml_well_formed: passed</li>
+<li>relationship_references: passed</li>
+<li>section_references: passed</li>
+<li>note_references: passed</li>
+<li>bookmark_pairs: passed</li>
+<li>comment_references: passed</li>
+<li>field_structure: passed</li>
+<li>cross_reference_targets: passed</li>
+</ul>
+</main></body></html>

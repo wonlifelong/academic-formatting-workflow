@@ -1,0 +1,58 @@
+# Illustrative example only; not an official university or journal specification.
+name: Illustrative academic manuscript
+page:
+  width_cm: 21
+  height_cm: 29.7
+  top_cm: 2.54
+  bottom_cm: 2.54
+  left_cm: 3
+  right_cm: 2.5
+body:
+  font_name: Times New Roman
+  east_asia_font: 宋体
+  font_size_pt: 12
+  line_spacing: 1.5
+  space_before_pt: 0
+  space_after_pt: 0
+  first_line_indent_pt: 24
+  alignment: both
+title:
+  font_name: Times New Roman
+  east_asia_font: 黑体
+  font_size_pt: 18
+  alignment: center
+headings:
+  1:
+    font_size_pt: 16
+    east_asia_font: 黑体
+    space_before_pt: 12
+    space_after_pt: 6
+    alignment: left
+  2:
+    font_size_pt: 14
+    east_asia_font: 黑体
+    space_before_pt: 6
+    alignment: left
+  3:
+    font_size_pt: 12
+    east_asia_font: 黑体
+    alignment: left
+abstract:
+  font_size_pt: 11
+  line_spacing: 1.25
+keywords:
+  font_size_pt: 11
+  alignment: left
+caption:
+  font_size_pt: 10.5
+  alignment: center
+  space_before_pt: 6
+  space_after_pt: 6
+references:
+  font_size_pt: 10.5
+  first_line_indent_pt: -18
+  line_spacing: 1
+table:
+  alignment: center
+  border: single
+  border_width_pt: 0.5

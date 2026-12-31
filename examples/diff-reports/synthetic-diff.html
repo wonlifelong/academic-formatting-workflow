@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperLint integrity report</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;color:#182331}main{max-width:1200px;margin:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #ccd4de;padding:.55rem;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}th{background:#eef2f6}.unexpected{background:#fff0ee}.pass{color:#176339}.blocked{color:#a7281c}.summary{display:flex;gap:1rem;flex-wrap:wrap}p{overflow-wrap:anywhere}</style></head><body><main>
+<h1>PaperLint integrity report</h1>
+<h2 class="blocked">BLOCKED</h2>
+<p>Scope: OOXML structural validation; Microsoft Word rendering not executed.</p>
+<p>Policy: format</p><p>Before: synthetic-before.docx<br>After: synthetic-after.docx</p>
+<div class="summary"><p><strong>total</strong> 4</p><p><strong>formatting</strong> 1</p><p><strong>content</strong> 3</p><p><strong>annotation</strong> 0</p><p><strong>unexpected</strong> 3</p><p><strong>expected</strong> 1</p><p><strong>unsupported</strong> 6</p></div>
+<table><thead><tr><th>Class</th><th>Category</th><th>Location</th><th>Change</th><th>Before</th><th>After</th><th>Expected</th><th>Reason</th></tr></thead><tbody>
+<tr class="unexpected"><td>content</td><td>table</td><td>word/document.xml#/document[1]/body[1]/tbl[1]/row[1]/cell[1]</td><td>modified</td><td>{&quot;grid_span&quot;: null, &quot;paragraphs&quot;: [&quot;0.05&quot;], &quot;vertical_merge&quot;: null}</td><td>{&quot;grid_span&quot;: null, &quot;paragraphs&quot;: [&quot;0.06&quot;], &quot;vertical_merge&quot;: null}</td><td>false</td><td>—</td></tr>
+<tr class="unexpected"><td>content</td><td>text</td><td>word/document.xml#/document[1]/body[1]/tbl[1]/tr[1]/tc[1]/p[1]</td><td>modified</td><td>0.05</td><td>0.06</td><td>false</td><td>—</td></tr>
+<tr><td>formatting</td><td>formatting</td><td>word/document.xml#/document[1]/body[1]/p[1]/r[1]/rPr[1]/sz[1]</td><td>modified</td><td>{&quot;val&quot;: &quot;18&quot;}</td><td>{&quot;val&quot;: &quot;24&quot;}</td><td>true</td><td>—</td></tr>
+<tr class="unexpected"><td>content</td><td>structure</td><td>word/document.xml</td><td>modified</td><td>b0f30c062bd707f54ed60302bc5094b69afe426404aa5768001c2dcef6bb1441</td><td>96179b87b4b70ac9984639d677ba17afdef09179bd5f6f1359537a9b684b0831</td><td>false</td><td>Protected XML differs after normalizing allowed changes</td></tr>
+</tbody></table><h2>Checks not executed or not fully supported</h2><ul>
+<li>word_rendering — not_run: Microsoft Word rendering and pagination were not executed.</li>
+<li>full_ooxml_xsd — not_run: Full ECMA-376/ISO 29500 schema and compatibility validation was not executed.</li>
+<li>field_evaluation — not_run: Word field recalculation, REF target display and Zotero citation refresh were not executed.</li>
+<li>zotero_semantics — not_run: Zotero field instructions are compared verbatim; reference database and CSL metadata validity were not evaluated.</li>
+<li>external_targets — not_run: External relationship targets are not contacted or validated for reachability.</li>
+<li>visual_equivalence — not_run: Font substitution, image display and mathematical visual equivalence were not evaluated.</li>
+</ul>
+<h2>Before package checks</h2><ul>
+<li>zip_container: passed</li>
+<li>content_types: passed</li>
+<li>relationships: passed</li>
+<li>xml_well_formed: passed</li>
+<li>relationship_references: passed</li>
+<li>section_references: passed</li>
+<li>note_references: passed</li>
+<li>bookmark_pairs: passed</li>
+<li>comment_references: passed</li>
+<li>field_structure: passed</li>
+<li>cross_reference_targets: passed</li>
+</ul>
+<h2>After package checks</h2><ul>
+<li>zip_container: passed</li>
+<li>content_types: passed</li>
+<li>relationships: passed</li>
+<li>xml_well_formed: passed</li>
+<li>relationship_references: passed</li>
+<li>section_references: passed</li>
+<li>note_references: passed</li>
+<li>bookmark_pairs: passed</li>
+<li>comment_references: passed</li>
+<li>field_structure: passed</li>
+<li>cross_reference_targets: passed</li>
+</ul>
+</main></body></html>
